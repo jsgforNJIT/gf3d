@@ -9,6 +9,15 @@
 #include "gf3d_model.h"
 #include "gfc_list.h"
 
+enum Category {
+	CATEG_PLAYER,
+	CATEG_WALL,
+	CATEG_GOO,
+	CATEG_ENEMY,
+	CATEG_INTERACTABLE,
+	CATEG_PICKUP
+};
+
 typedef struct EntityS{ //EntityS so that Entity can refer to itself
 	Uint8			_inuse;
 	Model*			model;
@@ -20,7 +29,7 @@ typedef struct EntityS{ //EntityS so that Entity can refer to itself
 	GFC_Color		colorMod;
 	GFC_Box			bounds; // hitboxes and stuff like that, found in meshPrimitives from the file // Don't forget to set bounds in mesh
 	void*			data; // Has data in it dependant on class 
-	char*			category; // Is it a player, interactable, projectile, etc.
+	int				category; // Is it a player, interactable, projectile, etc.
 	int				selfInd; // Index within entity manager
 	GFC_List*		collWith; // Currently unused, doing hard-coding for now // list of strings to collide with
 
@@ -32,7 +41,7 @@ typedef struct EntityS{ //EntityS so that Entity can refer to itself
 
 typedef struct {
 	Entity* entityList;
-	Uint32			maxEnts;
+	Uint32	maxEnts;
 }EntityManager;
 
 /*
@@ -72,7 +81,7 @@ void entity_system_draw();
 * @param self one of the entities that may be colliding
 * @param other the other entities that may be colliding
 */
-int entity_collision_other(Entity* self, Entity* other);
+int entity_collision_other(GFC_Vector3D pos, GFC_Box* selfBounds, Entity* other);
 
 /*
 * @brief allows the returning of the entity manager

@@ -14,7 +14,7 @@ void entity_think(Entity* ent);
 void entity_system_think();
 void entity_draw(Entity* ent);
 void entity_system_draw();
-int entity_collision_other(Entity* self, Entity* other);
+int entity_collision_other(GFC_Vector3D pos, GFC_Box* selfBounds, Entity* other);
 
 void entity_close() {
 	for (int i = 0; i < entity_manager.maxEnts; i++) {
@@ -141,14 +141,14 @@ void entity_system_draw() {
 	}
 }
 
-int entity_collision_other(Entity *self, Entity *other){
+int entity_collision_other(GFC_Vector3D pos, GFC_Box *selfBounds, Entity *other){
 	GFC_Box a, b; // These will be bounds + position
-	if ((!self)||(!other)) return 0;
+	if ((!selfBounds)||(!other)) return 0;
 	
-	a = self->bounds;
+	a = *selfBounds;
 	b = other->bounds;
 	
-	gfc_vector3d_add(a, a, self->position);
+	gfc_vector3d_add(a, a, pos);
 	gfc_vector3d_add(b, b, other->position);
 	
 	//smth in primitives to detect if a and b are colliding, if so then return 1;

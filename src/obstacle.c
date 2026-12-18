@@ -27,7 +27,7 @@ Entity* wall_spawn(GFC_Vector3D position, GFC_Vector3D dimensions) {
 
 	self->position = position;
 	self->velocity = gfc_vector3d(0, 0, 0);
-	self->category = "wall";
+	self->category = CATEG_WALL;
 	self->collWith = gfc_list_new(); // Currently unused
 	slog("wall_spawn: wall spawned");
 

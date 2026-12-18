@@ -8,6 +8,14 @@
 #include "gfc_text.h"
 #include "entity.h"
 
+typedef struct {
+	float			cameraFollowDistance;
+	GFC_Vector2D	cameraRotation;
+	float			speed;
+	int				gameOver;
+	//other player specific data, such as xp, level, strength, etc.
+}PlayerEntityData;
+
 Entity* player_spawn(GFC_Vector3D position);
 
 #endif

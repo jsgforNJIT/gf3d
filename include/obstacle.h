@@ -8,6 +8,6 @@
 #include "gfc_text.h"
 #include "entity.h"
 
-Entity* wall_spawn(GFC_Vector3D position);
+Entity* wall_spawn(GFC_Vector3D position, GFC_Vector3D dimensions);
 
 #endif

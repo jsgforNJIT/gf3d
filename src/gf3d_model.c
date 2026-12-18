@@ -231,12 +231,12 @@ Model* model_get_by_filename(const char* filename) {
         //    continue;
         //}
         //slog("model_get_by_filename: current index: %i", i); // For debug
-        if ((modelManagerMain.model_list[i]._refCount == 0) || (strlen(modelManagerMain.model_list[i].filename) == 0)) {
+        if (strlen(modelManagerMain.model_list[i].filename) == 0) {
             //slog("model_get_by_filename: current index not working: %i", i); // For debug
             continue;
         }
         if (gfc_line_cmp(modelManagerMain.model_list[i].filename, filename) == 0) {
-            //slog("model_get_by_filename: current index works!: %i", i); // For debug
+            slog("model_get_by_filename: current index works!: %i", i); // For debug
             return &modelManagerMain.model_list[i];
         }
     }

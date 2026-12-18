@@ -186,6 +186,9 @@
     <ClCompile Include="..\src\obstacle.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\goo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\player.h">
@@ -362,7 +365,10 @@
     <ClInclude Include="..\gfc\simple_logger\include\simple_logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="obstacle.h">
+    <ClInclude Include="..\include\goo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\obstacle.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

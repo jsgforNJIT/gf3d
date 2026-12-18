@@ -5,13 +5,7 @@
 #include "gfc_matrix.h"
 #include "gfc_text.h"
 #include "entity.h"
-
-typedef struct {
-	float			cameraFollowDistance;
-	GFC_Vector2D	cameraRotation;
-	float			speed;
-	//other player specific data, such as xp, level, strength, etc.
-}PlayerEntityData;
+#include "goo.h"
 
 // Forward declarations
 int player_think(Entity* self);
@@ -36,7 +30,7 @@ Entity* player_spawn(GFC_Vector3D position) {
 	self->free = player_free;
 	self->think = player_think;
 	self->update = player_update;
-	self->category = "player";
+	self->category = CATEG_PLAYER;
 	self->collWith = gfc_list_new(); // Currently unused
 
 	self->bounds.x = -5;
@@ -51,6 +45,7 @@ Entity* player_spawn(GFC_Vector3D position) {
 	// Data
 	tempData->speed = 1; // Change to be not hard-coded
 	tempData->cameraFollowDistance = 1;
+	tempData->gameOver = false;
 
 	self->data = tempData;
 	slog("player_spawn: player is spawned");
@@ -66,12 +61,19 @@ void player_free(Entity* self) {
 }
 
 int player_think(Entity* self) {
+	int collWithWall = false; // Checks if already interacted with wall
+	EntityManager* entSys = entity_system_get();
 	GFC_Matrix4* view;
 	GFC_Vector3D move = { 0 };
-	GFC_Vector3D offset = { 0, -100, 50};	
+	GFC_Vector3D offset = { 0, -100, 50};
+	GFC_Vector3D collPos = self->position;
 	if ((!self) || (!self->data)) return 0;
 	PlayerEntityData* data = self->data;
 	float speed = data->speed;
+	float gravity = -10;
+	int jump = false;
+	float jumpVel = 20;
+	GooEntityData* gooMaybe;
 
 	view = gf3d_vgraphics_get_view_matrix();
 
@@ -92,12 +94,56 @@ int player_think(Entity* self) {
 		move.x = -1;
 		//slog("player_think: moving right");
 	}
+	if (gfc_input_command_pressed("space")) {
+		jump = true;
+	}
 	//move.y = 1; // For debug
-	if (move.x || move.y) {
+
+	if (move.x || move.y || jump) {
 		gfc_vector3d_normalize(&move);
 		gfc_vector3d_set_magnitude(&move, speed);
 		self->velocity = move;
+		gfc_vector3d_add(collPos, self->position, self->velocity);
 	}
+
+	for (int i = 0; i < entSys->maxEnts; i++) {
+		if (!entSys->entityList[i]._inuse) continue;
+		if (self->selfInd == i) continue;
+		//slog("player_update: currently on %s", entSys->entityList[i].category);
+		if (entity_collision_other(collPos, &self->bounds, &entSys->entityList[i])) {
+			slog("player_update: collision detected for %i", entSys->entityList[i].category);
+			if ((entSys->entityList[i].category == CATEG_WALL) && (!collWithWall)) {
+				slog("player_update: player inside wall");
+				self->velocity = gfc_vector3d(0, 0, 0);
+			}
+			if ((entSys->entityList[i].category == CATEG_GOO) && (!collWithWall)) {
+				// Cases for goo
+				gooMaybe = entSys->entityList[i].data;
+				switch (gooMaybe->gooType) {
+					case GOOCAT_SLOW:
+						gfc_vector3d_scale(self->velocity, self->velocity, 0.5);
+						slog("player_think: colliding with slow goo");
+						break;
+					
+					case GOOCAT_SPEED:
+						gfc_vector3d_scale(self->velocity, self->velocity, 2);
+						slog("player_think: colliding with fast goo");
+						break;
+
+					case GOOCAT_ACID:
+						slog("player_think: colliding with acid goo");
+						data->gameOver = true;
+						break;
+
+					default:
+						slog("player_think: colliding with default goo");
+						break;
+				}
+
+			}
+		}
+	}
+
 	gfc_vector3d_scale(offset, offset, data->cameraFollowDistance);
 	view = gf3d_vgraphics_get_view_matrix();
 	//gfc_vector3d_rotate_about_z(&offset, data->cameraRotation.x);
@@ -111,27 +157,8 @@ int player_think(Entity* self) {
 }
 
 void player_update(Entity* self) {
-	int collWithWall = false; // Checks if already interacted with wall
-	EntityManager* entSys = entity_system_get();
 	gfc_vector3d_add(self->position, self->position, self->velocity);
 	//slog("player_think: current player: %s", self->category); // For debug
-
-	for (int i = 0; i < entSys->maxEnts; i++) {
-		if (!entSys->entityList[i]._inuse) continue;
-		if (self->selfInd == i) continue;
-		//slog("player_update: currently on %s", entSys->entityList[i].category);
-		if (entity_collision_other(self, &entSys->entityList[i])) {
-			slog("player_update: collision detected for %s", entSys->entityList[i].category);
-			if ((gfc_stricmp(entSys->entityList[i].category, "wall") == 0) && (!collWithWall)) {
-				slog("player_update: player inside wall");
-				gfc_vector3d_sub(self->position, self->position, self->velocity);
-				collWithWall = true;
-			}
-			if ((entSys->entityList[i].category == "goo") && (!collWithWall)) {
-				//There's this thing just to double check
-			}
-		}
-	}
 
 	if (gfc_vector3d_magnitude_squared(self->velocity) > 0.01) {
 		gfc_vector3d_scale(self->velocity, self->velocity, 0.0);

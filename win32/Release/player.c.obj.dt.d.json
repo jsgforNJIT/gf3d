@@ -226,7 +226,8 @@
             "c:\\users\\jonga\\git stuff\\gf3d\\include\\gf3d_model.h",
             "c:\\users\\jonga\\git stuff\\gf3d\\include\\gf3d_mesh.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stdalign.h",
-            "c:\\users\\jonga\\git stuff\\gf3d\\gfc\\include\\gfc_primitives.h"
+            "c:\\users\\jonga\\git stuff\\gf3d\\gfc\\include\\gfc_primitives.h",
+            "c:\\users\\jonga\\git stuff\\gf3d\\include\\goo.h"
         ]
     }
 }

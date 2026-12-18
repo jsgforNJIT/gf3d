@@ -25,6 +25,7 @@
 #include "entity.h"
 #include "player.h"
 #include "obstacle.h"
+#include "goo.h"
 
 extern int __DEBUG;
 
@@ -71,18 +72,26 @@ int main(int argc,char *argv[])
     Entity *player;
     player = player_spawn(gfc_vector3d(0, 0, 0));
     GFC_String* playerPos = gfc_string_new();
+    PlayerEntityData* tempPlayerData = player->data;
 
     Entity* wallDino1;
     Entity* wallDino2;
     Entity* wallDino3;
     Entity* wallDino4;
-    wallDino1 = wall_spawn(gfc_vector3d(-150, 0, 0), gfc_vector3d(200, 200, 200));
-    wallDino2 = wall_spawn(gfc_vector3d(0, 150, 0), gfc_vector3d(200, 200, 200));
-    wallDino3 = wall_spawn(gfc_vector3d(150, 0, 0), gfc_vector3d(200, 200, 200));
-    wallDino4 = wall_spawn(gfc_vector3d(0, -150, 0), gfc_vector3d(200, 200, 200));
+    wallDino1 = wall_spawn(gfc_vector3d(-150, 0, 0), gfc_vector3d(2, 400, 1));
+    wallDino2 = wall_spawn(gfc_vector3d(0, 150, 0), gfc_vector3d(400, 2, 1));
+    wallDino3 = wall_spawn(gfc_vector3d(150, 0, 0), gfc_vector3d(2, 400, 1));
+    wallDino4 = wall_spawn(gfc_vector3d(0, -150, 0), gfc_vector3d(400, 20, 1));
 
     Entity* collDino;
     collDino = wall_spawn(gfc_vector3d(0, 30, 0), gfc_vector3d(10, 10, 10));
+
+    Entity* gooDinoFast;
+    Entity* gooDinoSlow;
+    Entity* gooDinoKill;
+    gooDinoFast = goo_spawn(gfc_vector3d(0, 60, 0), gfc_vector3d(30, 30, 10), GOOCAT_SPEED);
+    gooDinoSlow = goo_spawn(gfc_vector3d(0, 90, 0), gfc_vector3d(20, 20, 10), GOOCAT_SLOW);
+    gooDinoKill = goo_spawn(gfc_vector3d(0, -60, 0), gfc_vector3d(20, 20, 10), GOOCAT_ACID);
 
     // For the dinosaur model
 
@@ -121,6 +130,13 @@ int main(int argc,char *argv[])
                 playerPos = gfc_stringf("Position: %f, %f, %f", player->position.x, player->position.y, player->position.z);
                 gf2d_font_draw_line_tag(playerPos->buffer,FT_H1, GFC_COLOR_CYAN, gfc_vector2d(10, 50));
                 gf2d_mouse_draw();
+
+                // Check for game over
+                if (tempPlayerData->gameOver) {
+                    exitGame();
+                    slog("There should be a game over here.");
+                }
+
         gf3d_vgraphics_render_end();
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
         game_frame_delay();
