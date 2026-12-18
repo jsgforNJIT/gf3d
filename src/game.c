@@ -32,6 +32,7 @@ extern int __DEBUG;
 static int _done = 0;
 static Uint32 frame_delay = 33;
 static float fps = 0;
+static int _offLandScreen = 0;
 
 void parse_arguments(int argc,char *argv[]);
 void game_frame_delay();
@@ -41,11 +42,16 @@ void exitGame()
     _done = 1;
 }
 
+void startGame()
+{
+    _offLandScreen = 1;
+}
+
 
 int main(int argc,char *argv[])
 {
     //local variables
-    //Sprite *bg;
+    Sprite *bg;
     Model *dino;
     //initializtion    
     parse_arguments(argc,argv);
@@ -63,7 +69,7 @@ int main(int argc,char *argv[])
     //game init
     srand(SDL_GetTicks());
     slog_sync();
-    //bg = gf2d_sprite_load_image("images/bg_flat.png");
+    bg = gf2d_sprite_load_image("images/bg_flat.png");
     // vgraphics has the model init
     slog("pre-loading the dino..."); //For debug
     
@@ -102,6 +108,25 @@ int main(int argc,char *argv[])
     if (!dino) slog("There is no dino to print"); //For debug
 
     gf2d_mouse_load("actors/mouse.actor");
+
+    // Landing Screen
+    while (!(_offLandScreen) && !(_done)) {
+        gfc_input_update();
+        gf2d_font_update();
+
+        gf3d_vgraphics_render_start();
+
+        //2D draws
+        gf2d_sprite_draw_image(bg,gfc_vector2d(0,0));
+        gf2d_font_draw_line_tag("Press 'enter' to go to game", FT_H1, GFC_COLOR_BLACK, gfc_vector2d(400, 400));
+        if (gfc_input_command_down("enter")) {
+            startGame();
+        }
+        gf3d_vgraphics_render_end();
+        if (gfc_input_command_down("exit"))_done = 1; // exit condition
+        game_frame_delay();
+    }
+
     // main game loop    
     while(!_done)
     {
@@ -114,28 +139,26 @@ int main(int argc,char *argv[])
 
         //camera updaes
         gf3d_vgraphics_render_start();
-                //2D draws
-                //gf2d_sprite_draw_image(bg,gfc_vector2d(0,0));
-                //3D renders
+        //2D draws
+        //gf2d_sprite_draw_image(bg,gfc_vector2d(0,0));
+        //3D renders
         //slog("game.c: good before matrix view"); // For debug
-                //gfc_matrix4_view(*gf3d_vgraphics_get_view_matrix(), gfc_vector3d(15, -30, 10), gfc_vector3d(0, 0, 0), gfc_vector3d(0,0, 1)); //Camera Stuff
-                //slog("game.c: good before model_queue render"); // For debug
-                gf3d_model_queue_render(dino, dinoMat, GFC_COLOR_GREEN); // Changes the entire model to be GFC_COLOR
-                entity_system_draw();
-                //slog("game.c: good after model_queue render"); // For debug
-                
-                // HUD
-                gf2d_font_draw_line_tag("ALT+F4 to exit",FT_H1,GFC_COLOR_WHITE, gfc_vector2d(10,10));
-
-                playerPos = gfc_stringf("Position: %f, %f, %f", player->position.x, player->position.y, player->position.z);
-                gf2d_font_draw_line_tag(playerPos->buffer,FT_H1, GFC_COLOR_CYAN, gfc_vector2d(10, 50));
-                gf2d_mouse_draw();
-
-                // Check for game over
-                if (tempPlayerData->gameOver) {
-                    exitGame();
-                    slog("There should be a game over here.");
-                }
+        //gfc_matrix4_view(*gf3d_vgraphics_get_view_matrix(), gfc_vector3d(15, -30, 10), gfc_vector3d(0, 0, 0), gfc_vector3d(0,0, 1)); //Camera Stuff
+        //slog("game.c: good before model_queue render"); // For debug
+        gf3d_model_queue_render(dino, dinoMat, GFC_COLOR_GREEN); // Changes the entire model to be GFC_COLOR
+        entity_system_draw();
+        //slog("game.c: good after model_queue render"); // For debug
+        
+        // HUD
+        gf2d_font_draw_line_tag("ALT+F4 to exit",FT_H1,GFC_COLOR_WHITE, gfc_vector2d(10,10));
+        playerPos = gfc_stringf("Position: %f, %f, %f", player->position.x, player->position.y, player->position.z);
+        gf2d_font_draw_line_tag(playerPos->buffer,FT_H1, GFC_COLOR_CYAN, gfc_vector2d(10, 50));
+        gf2d_mouse_draw();
+        // Check for game over
+        if (tempPlayerData->gameOver) {
+            exitGame();
+            slog("There should be a game over here.");
+        }
 
         gf3d_vgraphics_render_end();
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
