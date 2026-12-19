@@ -1,0 +1,42 @@
+{
+    "Version": "1.1",
+    "Data": {
+        "Source": "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_joystick.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_stdinc.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_config.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_platform.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\winapifamily.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\winpackagefamily.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_config_windows.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\winsdkver.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\sdkddkver.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\stddef.h",
+            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\vcruntime.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\sal.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\concurrencysal.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\vadefs.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\stdarg.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.29.30133\\include\\stdint.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_error.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_guid.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\sdl_mutex.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\begin_code.h",
+            "c:\\users\\jonga\\git stuff\\lib\\sdl2-2.32.2\\include\\close_code.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

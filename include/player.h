@@ -1,6 +1,8 @@
 #ifndef __PLAYER_H__
 #define __PLAYER_H__
 
+#include <SDL_mixer.h>
+#include "gfc_audio.h"
 #include "simple_json.h"
 #include "gfc_types.h"
 #include "gfc_vector.h"

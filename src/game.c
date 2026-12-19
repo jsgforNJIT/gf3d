@@ -1,4 +1,5 @@
 #include <SDL.h>            
+#include <SDL_mixer.h>
 
 #include "simple_json.h"
 #include "simple_logger.h"
@@ -61,6 +62,7 @@ int main(int argc,char *argv[])
     gfc_input_init("config/input.cfg");
     gfc_config_def_init();
     gfc_action_init(1024);
+    gfc_audio_init(10, 1, 1);
     //gf3d init
     gf3d_vgraphics_init("config/setup.cfg");
     gf2d_font_init("config/font.cfg");
@@ -109,6 +111,19 @@ int main(int argc,char *argv[])
 
     gf2d_mouse_load("actors/mouse.actor");
 
+    // For the music
+    if (SDL_Init(SDL_INIT_AUDIO) != 0) {
+        slog("The audio won't initialize");
+    }
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) != 0) {
+        slog("The audio won't open");
+    }
+    Mix_Init(MIX_INIT_MP3);
+    Mix_Music* backgroundSong = gfc_sound_load_music("SFX/Music/The_Amen_Break,_in_context.ogg.mp3");
+    if (!backgroundSong) {
+        slog("Couldn't find the song");
+    }
+
     // Landing Screen
     while (!(_offLandScreen) && !(_done)) {
         gfc_input_update();
@@ -126,6 +141,9 @@ int main(int argc,char *argv[])
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
         game_frame_delay();
     }
+
+
+    Mix_PlayMusic(backgroundSong, -1);
 
     // main game loop    
     while(!_done)
@@ -159,6 +177,10 @@ int main(int argc,char *argv[])
             exitGame();
             slog("There should be a game over here.");
         }
+
+        //if (!Mix_PlayingMusic()) {
+        //    slog("No music is playing");
+        //}
 
         gf3d_vgraphics_render_end();
         if (gfc_input_command_down("exit"))_done = 1; // exit condition
