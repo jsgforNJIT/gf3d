@@ -246,7 +246,8 @@
             "c:\\users\\jonga\\git stuff\\gf3d\\include\\entity.h",
             "c:\\users\\jonga\\git stuff\\gf3d\\include\\player.h",
             "c:\\users\\jonga\\git stuff\\gf3d\\include\\obstacle.h",
-            "c:\\users\\jonga\\git stuff\\gf3d\\include\\goo.h"
+            "c:\\users\\jonga\\git stuff\\gf3d\\include\\goo.h",
+            "c:\\users\\jonga\\git stuff\\gf3d\\include\\liquid_particle.h"
         ]
     }
 }

@@ -27,6 +27,7 @@
 #include "player.h"
 #include "obstacle.h"
 #include "goo.h"
+#include "liquid_particle.h"
 
 extern int __DEBUG;
 
@@ -123,6 +124,28 @@ int main(int argc,char *argv[])
     if (!backgroundSong) {
         slog("Couldn't find the song");
     }
+
+    // For the liquid particles (10 of them)
+    Entity* liqPart1;
+    Entity* liqPart2;
+    Entity* liqPart3;
+    Entity* liqPart4;
+    Entity* liqPart5;
+    Entity* liqPart6;
+    Entity* liqPart7;
+    Entity* liqPart8;
+    Entity* liqPart9;
+    Entity* liqPart10;
+    liqPart1 = liq_part_spawn(gfc_vector3d(90, 90, 0), 5, 20);
+    liqPart2 = liq_part_spawn(gfc_vector3d(95, 90, 0), 5, 20);
+    liqPart3 = liq_part_spawn(gfc_vector3d(85, 90, 0), 5, 20);
+    liqPart4 = liq_part_spawn(gfc_vector3d(90, 95, 0), 5, 20);
+    liqPart5 = liq_part_spawn(gfc_vector3d(90, 85, 0), 5, 20);
+    liqPart6 = liq_part_spawn(gfc_vector3d(91, 90, 0), 5, 20);
+    liqPart7 = liq_part_spawn(gfc_vector3d(95, 93, 0), 5, 20);
+    liqPart8 = liq_part_spawn(gfc_vector3d(85, 83, 0), 5, 20);
+    liqPart9 = liq_part_spawn(gfc_vector3d(80, 95, 0), 5, 20);
+    liqPart10 = liq_part_spawn(gfc_vector3d(95, 85, 0), 5, 20);
 
     // Landing Screen
     while (!(_offLandScreen) && !(_done)) {
